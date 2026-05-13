@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sadaf 🧸💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-light: #fff0f5;
+    --pink-mid: #ffc2d4;
+    --pink-deep: #ff6b9d;
+    --pink-hot: #e91e8c;
+    --rose: #ffb3c6;
+    --text-dark: #5a1a3a;
+    --shadow: rgba(233,30,140,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #ffe4f0 0%, #fff0f8 40%, #ffeaf5 70%, #ffe0ee 100%);
+    position: relative;
+  }
+
+  /* ── Floating hearts bg ── */
+  #hearts-bg {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .bg-heart {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    bottom: -60px;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 0; }
+    10%  { opacity: 0.55; }
+    80%  { opacity: 0.35; }
+    100% { transform: translateY(-110vh) rotate(25deg) scale(1.1); opacity: 0; }
+  }
+
+  /* ── App wrapper ── */
+  #app {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px 64px;
+  }
+
+  /* ── Title card ── */
+  .title-card {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(255,180,210,0.55);
+    border-radius: 36px;
+    padding: 34px 38px 30px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(233,30,140,0.13), 0 2px 10px rgba(255,180,210,0.4);
+    max-width: 440px;
+    width: 100%;
+    animation: cardIn 0.85s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardIn {
+    0%   { transform: scale(0.45) translateY(40px); opacity: 0; }
+    100% { transform: scale(1) translateY(0);        opacity: 1; }
+  }
+
+  .bear-top {
+    font-size: clamp(52px, 15vw, 84px);
+    display: block;
+    animation: bearBounce 2.2s ease-in-out infinite;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  @keyframes bearBounce {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  .main-text {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(20px, 5.5vw, 30px);
+    color: var(--text-dark);
+    line-height: 1.4;
+    text-shadow: 0 2px 8px rgba(233,30,140,0.15);
+  }
+  .main-text .accent { color: var(--pink-hot); }
+
+  /* ── Buttons wrap ── */
+  .buttons-wrap {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  /* YES */
+  .btn-yes {
+    background: linear-gradient(135deg, #ff6bae, #e91e8c);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 28px var(--shadow), 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.18s, box-shadow 0.18s,
+                font-size 0.4s cubic-bezier(0.34,1.56,0.64,1),
+                padding   0.4s cubic-bezier(0.34,1.56,0.64,1);
+    animation: yesPulse 2s ease-in-out infinite;
+    font-size: 22px;
+    padding: 16px 44px;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-yes::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.28) 0%, transparent 55%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .btn-yes:hover  { transform: scale(1.07); box-shadow: 0 12px 36px var(--shadow); }
+  .btn-yes:active { transform: scale(0.96); }
+  @keyframes yesPulse {
+    0%,100% { box-shadow: 0 6px 28px var(--shadow), 0 0 0 0   rgba(233,30,140,.38); }
+    50%      { box-shadow: 0 6px 28px var(--shadow), 0 0 0 12px rgba(233,30,140,0);  }
+  }
+
+  /* NO */
+  .btn-no {
+    background: rgba(255,255,255,0.78);
+    color: #b06080;
+    border: 2px solid var(--pink-mid);
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 10px 28px;
+    cursor: pointer;
+    box-shadow: 0 3px 14px rgba(255,150,180,0.22);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .btn-no:hover  { transform: scale(1.05); }
+  .btn-no:active { transform: scale(0.95); }
+  .btn-no.escaping {
+    position: fixed !important;
+    transition: left 0.22s cubic-bezier(0.22,1,0.36,1),
+                top  0.22s cubic-bezier(0.22,1,0.36,1);
+    z-index: 999;
+  }
+
+  /* ── Pleas ── */
+  .pleas-area {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+  }
+  .plea-msg {
+    background: rgba(255,255,255,0.82);
+    border: 1.5px solid var(--rose);
+    border-radius: 22px;
+    padding: 10px 22px;
+    font-size: clamp(13px, 3.4vw, 16px);
+    color: var(--text-dark);
+    font-weight: 700;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    box-shadow: 0 3px 14px rgba(255,150,180,0.18);
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0.3) translateY(20px); opacity: 0; }
+    100% { transform: scale(1)   translateY(0);    opacity: 1; }
+  }
+
+  /* ── Bears ── */
+  .bears-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 10px;
+    max-width: 440px;
+  }
+  .begging-bear {
+    font-size: clamp(26px, 7vw, 42px);
+    display: inline-block;
+    animation: bearShake 0.85s ease-in-out infinite alternate;
+  }
+  .begging-bear:nth-child(2) { animation-delay: .15s }
+  .begging-bear:nth-child(3) { animation-delay: .30s }
+  .begging-bear:nth-child(4) { animation-delay: .10s }
+  .begging-bear:nth-child(5) { animation-delay: .22s }
+  .begging-bear:nth-child(6) { animation-delay: .05s }
+  @keyframes bearShake {
+    0%   { transform: rotate(-11deg) scale(1); }
+    100% { transform: rotate(11deg)  scale(1.14); }
+  }
+
+  /* ── Success screen ── */
+  #success-screen {
+    display: none;
+    position: fixed; inset: 0;
+    z-index: 100;
+    background: linear-gradient(145deg, #ffe0ee, #fff0f8, #ffd6ea);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 28px;
+    animation: fadeIn 0.55s ease both;
+    overflow: hidden;
+  }
+  #success-screen.show { display: flex; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .success-bears {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .s-bear {
+    font-size: clamp(50px, 14vw, 82px);
+    display: inline-block;
+    animation: bigBounce 1s ease-in-out infinite;
+  }
+  .s-bear:nth-child(2) { animation-delay: .18s; font-size: clamp(44px,12vw,72px); }
+  .s-bear:nth-child(3) { animation-delay: .36s; }
+  @keyframes bigBounce {
+    0%,100% { transform: translateY(0) rotate(-4deg) scale(1); }
+    50%      { transform: translateY(-16px) rotate(4deg) scale(1.08); }
+  }
+
+  .success-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(23px, 6vw, 36px);
+    color: var(--text-dark);
+    line-height: 1.45;
+    text-shadow: 0 2px 12px rgba(233,30,140,0.22);
+    max-width: 390px;
+  }
+  .success-title .hot { color: var(--pink-hot); }
+
+  .success-waiting {
+    margin-top: 14px;
+    font-size: clamp(18px, 5vw, 26px);
+    color: #c0206a;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    animation: waitPulse 1.2s ease-in-out infinite;
+  }
+  @keyframes waitPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.07); opacity: 0.85; }
+  }
+
+  .icecream-row {
+    margin-top: 18px;
+    font-size: clamp(38px, 12vw, 64px);
+    animation: iceBounce 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes iceBounce {
+    0%   { transform: translateY(0) rotate(-6deg); }
+    100% { transform: translateY(-14px) rotate(6deg); }
+  }
+
+  /* ── Particles ── */
+  .heart-particle {
+    position: fixed; pointer-events: none; z-index: 200;
+    animation: heartFly 1.5s ease-out forwards;
+  }
+  @keyframes heartFly {
+    0%   { transform: translate(0,0) scale(0.5) rotate(0deg); opacity:1; }
+    100% { transform: translate(var(--tx),var(--ty)) scale(1.5) rotate(var(--tr)); opacity:0; }
+  }
+  .sparkle {
+    position: fixed; pointer-events: none; z-index: 201;
+    animation: sparkleFly 2s ease-out forwards;
+  }
+  @keyframes sparkleFly {
+    0%   { transform: translate(0,0) scale(0.3); opacity:1; }
+    60%  { opacity:.8; }
+    100% { transform: translate(var(--tx),var(--ty)) scale(1.3); opacity:0; }
+  }
+  .music-note {
+    position: fixed; pointer-events: none; z-index: 5;
+    font-size: 22px;
+    animation: noteFloat 2.8s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes noteFloat {
+    0%   { transform: translateY(0) scale(0.4); opacity:0; }
+    20%  { opacity:1; }
+    100% { transform: translateY(-140px) scale(1.3) rotate(18deg); opacity:0; }
+  }
+
+  /* grow wiggle */
+  @keyframes growWiggle {
+    0%,100% { transform: rotate(0deg)  scale(1);    }
+    25%      { transform: rotate(-5deg) scale(1.06); }
+    75%      { transform: rotate(5deg)  scale(1.06); }
+  }
+  .btn-yes.wiggle { animation: growWiggle 0.42s ease both, yesPulse 2s 0.45s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+
+<div id="app">
+  <div class="title-card">
+    <span class="bear-top">🧸</span>
+    <p class="main-text">
+      <span class="accent">Sadaf</span> send me<br>softies pic 🥺💖
+    </p>
+  </div>
+
+  <div class="buttons-wrap">
+    <button class="btn-yes" id="btnYes" onclick="onYes()">Yes 💕</button>
+    <button class="btn-no"  id="btnNo"  onclick="onNo()">No 😭</button>
+  </div>
+
+  <div class="bears-area" id="bearsArea"></div>
+  <div class="pleas-area" id="pleasArea"></div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success-screen">
+  <div class="success-bears">
+    <span class="s-bear">🧸</span>
+    <span class="s-bear">🍦</span>
+    <span class="s-bear">🧸</span>
+  </div>
+  <p class="success-title">
+    <span class="hot">YYess baby</span> 💕<br>
+    send the photos<br>of softies 🍦🍦
+  </p>
+  <p class="success-waiting">waiting 🥵🥵🥵 ..........</p>
+  <div class="icecream-row">🍦💖🍦</div>
+</div>
+
+<script>
+/* ── State ── */
+let noClicks = 0;
+let escaping = false;
+let yesFS = 22, yesPV = 16, yesPH = 44;
+
+const btnYes    = document.getElementById('btnYes');
+const btnNo     = document.getElementById('btnNo');
+const pleasArea = document.getElementById('pleasArea');
+const bearsArea = document.getElementById('bearsArea');
+
+const pleaList = [
+  "Pleaseee 🥺🧸",
+  "Pretty please 👉👈",
+  "Bas ek softie pic 💖",
+  "Itna bhi kya attitude 😭",
+  "Main rona shuru kar dunga 😭💔",
+  "PLEASE Sadaf 🙏🥺✨",
+  "Tu itni cruel kyun hai 🥺",
+  "Just ONE pic plz 🧸"
+];
+const extraPlea = [
+  "Still running away? 😤🥺",
+  "Come on Sadaf 💖",
+  "Mujhe sad mat karo 😭",
+  "ONE pic. JUST one 🍦",
+  "Kya yaar 😭😭",
+  "Ek baar toh bhejo 🥺🧸",
+  "I'm literally begging 🥺💔"
+];
+
+/* ── BG hearts ── */
+const bgSyms = ['💗','💕','❤️','🩷','💓','💞','🌸','✨','🫀'];
+const bgDiv  = document.getElementById('hearts-bg');
+for (let i = 0; i < 24; i++) spawnBgHeart();
+function spawnBgHeart() {
+  const el = document.createElement('span');
+  el.className   = 'bg-heart';
+  el.textContent = bgSyms[Math.floor(Math.random() * bgSyms.length)];
+  el.style.left  = Math.random() * 100 + 'vw';
+  const dur = 7 + Math.random() * 10;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay    = (Math.random() * dur) + 's';
+  el.style.fontSize = (13 + Math.random() * 18) + 'px';
+  bgDiv.appendChild(el);
+  el.addEventListener('animationiteration', () => { el.style.left = Math.random() * 100 + 'vw'; });
+}
+
+/* ── YES ── */
+function onYes() {
+  spawnHeartBurst();
+  setTimeout(() => {
+    document.getElementById('success-screen').classList.add('show');
+    spawnSparkles();
+    spawnMusicNotes();
+    playMusic();
+  }, 650);
+}
+
+/* ── NO ── */
+function onNo() {
+  noClicks++;
+  growYes();
+  if (noClicks <= 3) {
+    addPlea(noClicks - 1);
+    addBears(noClicks);
+  }
+  if (noClicks === 3) initEscape();
+}
+
+function growYes() {
+  yesFS += 4; yesPV += 4; yesPH += 10;
+  btnYes.style.fontSize = yesFS + 'px';
+  btnYes.style.padding  = yesPV + 'px ' + yesPH + 'px';
+  btnYes.classList.remove('wiggle');
+  void btnYes.offsetWidth;
+  btnYes.classList.add('wiggle');
+  setTimeout(() => btnYes.classList.remove('wiggle'), 460);
+}
+
+function addPlea(idx) {
+  const el = document.createElement('div');
+  el.className   = 'plea-msg';
+  el.textContent = pleaList[Math.min(idx, pleaList.length - 1)];
+  pleasArea.appendChild(el);
+}
+
+function addBears(count) {
+  const bears = ['🧸','🐻','🥺','🐻‍❄️','🧸','🐾'];
+  for (let i = 0; i < count + 1; i++) {
+    const b = document.createElement('span');
+    b.className   = 'begging-bear';
+    b.textContent = bears[i % bears.length];
+    bearsArea.appendChild(b);
+  }
+}
+
+/* ── Escape ── */
+function initEscape() {
+  escaping = true;
+  btnNo.classList.add('escaping');
+  placeRandom();
+  document.addEventListener('mousemove',  onMouseClose);
+  document.addEventListener('touchstart', onTouchClose, { passive: true });
+}
+
+function placeRandom() {
+  const m = 70;
+  const x = m + Math.random() * (window.innerWidth  - m * 2 - btnNo.offsetWidth);
+  const y = m + Math.random() * (window.innerHeight - m * 2 - btnNo.offsetHeight);
+  btnNo.style.left = x + 'px';
+  btnNo.style.top  = y + 'px';
+}
+
+function onMouseClose(e) {
+  if (!escaping) return;
+  const r = btnNo.getBoundingClientRect();
+  if (Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2)) < 110)
+    flee(e.clientX, e.clientY);
+}
+function onTouchClose(e) {
+  if (!escaping) return;
+  const t = e.touches[0];
+  const r = btnNo.getBoundingClientRect();
+  if (Math.hypot(t.clientX - (r.left + r.width/2), t.clientY - (r.top + r.height/2)) < 135)
+    flee(t.clientX, t.clientY);
+}
+function flee(fx, fy) {
+  const r   = btnNo.getBoundingClientRect();
+  const cx  = r.left + r.width  / 2;
+  const cy  = r.top  + r.height / 2;
+  const ang = Math.atan2(cy - fy, cx - fx);
+  const d   = 170 + Math.random() * 90;
+  const p   = 12;
+  let nx = cx + Math.cos(ang) * d - r.width  / 2;
+  let ny = cy + Math.sin(ang) * d - r.height / 2;
+  nx = Math.max(p, Math.min(window.innerWidth  - r.width  - p, nx));
+  ny = Math.max(p, Math.min(window.innerHeight - r.height - p, ny));
+  btnNo.style.left = nx + 'px';
+  btnNo.style.top  = ny + 'px';
+  growYes();
+  const el = document.createElement('div');
+  el.className   = 'plea-msg';
+  el.textContent = extraPlea[Math.floor(Math.random() * extraPlea.length)];
+  pleasArea.appendChild(el);
+}
+
+/* ── Particles ── */
+function spawnHeartBurst() {
+  const syms = ['❤️','💕','💖','💗','💓','💞','🩷','🌸','✨','🍦'];
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+  for (let i = 0; i < 46; i++) {
+    const el  = document.createElement('span');
+    el.className   = 'heart-particle';
+    el.textContent = syms[i % syms.length];
+    el.style.fontSize = (14 + Math.random() * 22) + 'px';
+    const ang = (i / 46) * Math.PI * 2;
+    const r   = 90 + Math.random() * 210;
+    el.style.setProperty('--tx', Math.cos(ang) * r + 'px');
+    el.style.setProperty('--ty', Math.sin(ang) * r + 'px');
+    el.style.setProperty('--tr', (Math.random() * 70 - 35) + 'deg');
+    el.style.left  = cx + 'px';
+    el.style.top   = cy + 'px';
+    el.style.animationDelay = (i * 0.022) + 's';
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+function spawnSparkles() {
+  const syms = ['✨','🌟','💫','⭐','🌸','💖','🍦','💝'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('span');
+    el.className   = 'sparkle';
+    el.textContent = syms[i % syms.length];
+    el.style.fontSize = (13 + Math.random() * 18) + 'px';
+    el.style.left = (8 + Math.random() * 84) + 'vw';
+    el.style.top  = (8 + Math.random() * 84) + 'vh';
+    const ang = Math.random() * Math.PI * 2;
+    el.style.setProperty('--tx', Math.cos(ang) * (70 + Math.random() * 90) + 'px');
+    el.style.setProperty('--ty', Math.sin(ang) * (70 + Math.random() * 90) + 'px');
+    el.style.animationDelay = (i * 0.055) + 's';
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+function spawnMusicNotes() {
+  const notes = ['🎵','🎶','🎼','🎀','💌'];
+  let i = 0;
+  const iv = setInterval(() => {
+    const el = document.createElement('span');
+    el.className   = 'music-note';
+    el.textContent = notes[i % notes.length];
+    el.style.left   = (15 + Math.random() * 70) + 'vw';
+    el.style.bottom = '50px';
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+    if (++i > 16) clearInterval(iv);
+  }, 280);
+}
+
+/* ── Soft melody ── */
+function playMusic() {
+  try {
+    const ctx    = new (window.AudioContext || window.webkitAudioContext)();
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 1.2);
+    master.connect(ctx.destination);
+
+    const delay = ctx.createDelay(0.4);
+    delay.delayTime.value = 0.22;
+    const dGain = ctx.createGain();
+    dGain.gain.value = 0.22;
+    delay.connect(dGain);
+    dGain.connect(master);
+
+    const melody = [
+      [523.25,0],[493.88,.38],[440,.76],
+      [392,1.14],[349.23,1.52],[329.63,1.90],
+      [293.66,2.28],[261.63,2.66],
+      [329.63,3.1],[392,3.5],[440,3.9],
+      [523.25,4.3],[587.33,4.7],[659.25,5.1],
+      [587.33,5.55],[523.25,6.0],[493.88,6.5],[523.25,7.1]
+    ];
+    melody.forEach(([freq, t]) => {
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      env.gain.setValueAtTime(0, ctx.currentTime + t);
+      env.gain.linearRampToValueAtTime(0.28, ctx.currentTime + t + 0.06);
+      env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.52);
+      osc.connect(env); env.connect(master); env.connect(delay);
+      osc.start(ctx.currentTime + t);
+      osc.stop(ctx.currentTime + t + 0.58);
+    });
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
